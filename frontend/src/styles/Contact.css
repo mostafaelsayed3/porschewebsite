@@ -1,0 +1,29 @@
+.contact-container {
+  position: relative;
+  padding-top: 100px; /* Adjust as needed */
+  background-size: cover;
+  background-position: center;
+}
+
+.container {
+  z-index: 1;
+  position: relative;
+}
+
+.custom-card {
+  margin-bottom: 20px;
+}
+
+.contact-form {
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
