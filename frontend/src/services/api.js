@@ -65,7 +65,7 @@ export const deleteProduct = async (id) => {
 
 export const login = async (params) => {
     try {
-        const response = await api.post('/login', params);
+        const response = await api.post('/api/login', params);
         return response.data;
     } catch (error) {
         console.error('Error logging in:', error);

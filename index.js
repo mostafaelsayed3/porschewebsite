@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-
+const cors = require('cors');
 const express = require("express");
 const app = express();
 
@@ -11,6 +11,10 @@ const products = require('./routes/product')
 const orders = require('./routes/order')
 const hostname = "localhost"
 const port = 3000;
+
+
+
+app.use(cors());
 
 app.use('/api', register)
 app.use('/api', login)

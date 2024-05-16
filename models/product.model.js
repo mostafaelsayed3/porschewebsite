@@ -10,11 +10,11 @@ const ProductSchema = mongoose.Schema({
         type:String,
         required:true
     },
-        color:{
+      color:{
             type:String,
             required:true
-        },
-        model:{
+      },
+    model:{
 
             type:String,
             required:false
