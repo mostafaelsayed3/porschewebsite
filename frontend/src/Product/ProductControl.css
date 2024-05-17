@@ -1,4 +1,4 @@
-.container {
+.container-pc {
     margin: 50px auto;
     padding: 20px;
     max-width: 600px;
@@ -42,19 +42,25 @@
     transition: background-color 0.3s;
   }
   
-  .button-container button:hover {
-    opacity: 0.8;
-  }
   
-  .button-container button:nth-child(1) {
-    background-color: #2ecc71;
-  }
-  
-  .button-container button:nth-child(2) {
-    background-color: #e74c3c;
-  }
-  
-  .button-container button:nth-child(3) {
-    background-color: #f1c40f;
-  }
-  
+
+.button-container button:nth-child(1) {
+  background-color: #2ecc71; /* Updated to a shade of green */
+  background-image: linear-gradient(to bottom right, #2ecc71, #27ae60); /* Gradient towards a darker green */
+}
+
+.button-container button:nth-child(2) {
+  background-color: #f1c40f; /* Vibrant yellow */
+  background-image: linear-gradient(to bottom right, #f1c40f, #f39c12); /* Gradient towards a darker yellow */
+}
+
+.button-container button:nth-child(3) {
+  background-color: #00b894; /* Updated to a shade of green */
+  background-image: linear-gradient(to bottom right, #00b894, #00a896); /* Gradient towards a darker green */
+}
+
+/* Hover effect */
+.button-container button:hover {
+  opacity: 0.9; /* Slightly reduced opacity on hover for subtle interaction */
+}
+

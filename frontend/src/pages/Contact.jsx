@@ -1,5 +1,6 @@
 import React from "react";
-import "../styles/Contact.css";
+import "./Contact.css";
+
 function ContactPage() {
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -7,39 +8,37 @@ function ContactPage() {
   };
 
   return (
-    <div className="container">
+    <div className="contact-container">
       <div id="header"></div>
 
-      <div
-        className="custom-card"
-        style={{ backgroundColor: "white", color: "black" }}>
+      <div className="contact-card">
         <h1>Contact Us</h1>
-        <div className="contact-form">
+        <div className="contact-card-body">
           <form onSubmit={handleSubmit}>
-            <div className="form-group">
+            <div className="contact-card-group">
               <label htmlFor="name">Your Name:</label>
               <input
                 type="text"
-                className="form-control"
+                className="contact-form-control"
                 id="name"
                 name="name"
                 required
               />
             </div>
-            <div className="form-group">
+            <div className="contact-card-group">
               <label htmlFor="email">Your Email:</label>
               <input
                 type="email"
-                className="form-control"
+                className="contact-form-control"
                 id="email"
                 name="email"
                 required
               />
             </div>
-            <div className="form-group">
+            <div className="contact-card-group">
               <label htmlFor="message">Message:</label>
               <textarea
-                className="form-control"
+                className="contact-form-control"
                 id="message"
                 name="message"
                 rows="5"
@@ -52,9 +51,7 @@ function ContactPage() {
         </div>
       </div>
 
-      <div
-        className="custom-card"
-        style={{ backgroundColor: "white", color: "black" }}>
+      <div className="contact-card">
         <h1>Contact Details</h1>
         <p>Email: contact@example.com</p>
         <p>Phone: +1234567890</p>

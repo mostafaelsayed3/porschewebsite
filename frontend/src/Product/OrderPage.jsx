@@ -1,68 +1,90 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import Cookies from "js-cookie"; // Importing js-cookie for consistent usage
 
 function OrderPage() {
-  const [order, setOrder] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [orders, setOrders] = useState([]);
+  const [error, setError] = useState(null); // State to handle errors
 
   useEffect(() => {
-    const fetchOrder = async () => {
-      try {
-        const response = await axios.get("http://localhost:3000/api/orders");
-        setOrder(response.data);
-      } catch (error) {
-        setError(error.message);
-      } finally {
-        setLoading(false);
+    fetchOrders();
+  }, []);
+
+  const fetchOrders = async () => {
+    try {
+      const token = Cookies.get("token"); // Using Cookies to get the token
+      if (!token) {
+        setError("No authorization token found");
+        return;
       }
-    };
+      const response = await fetch("http://localhost:3000/api/order", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (response.ok) {
+        const ordersData = await response.json();
+        setOrders(ordersData);
+      } else {
+        setError("Failed to fetch orders");
+        console.error("Failed to fetch orders:", response.statusText);
+      }
+    } catch (error) {
+      setError("Error fetching orders");
+      console.error("Error fetching orders:", error);
+    }
+  };
 
-    fetchOrder();
-  }, []);
-
-  useEffect(() => {
-    // Check if the user is logged in (you can implement your own logic here)
-    const checkLoginStatus = () => {
-      const token = localStorage.getItem("accessToken");
-      setIsLoggedIn(!!token); // Set isLoggedIn to true if token exists, false otherwise
-    };
-
-    checkLoginStatus();
-  }, []);
-
-  if (!isLoggedIn) {
-    return (
-      <div>
-        <h2>Your Orders</h2>
-        <p>Please log in to view your orders.</p>
-        {/* You can add login/signup buttons or links here */}
-      </div>
-    );
-  }
-
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
-  if (error) {
-    return <p>Error: {error}</p>;
-  }
+  const deleteProduct = async (orderId, productId) => {
+    try {
+      const token = Cookies.get("token"); // Using Cookies to get the token
+      if (!token) {
+        setError("No authorization token found");
+        return;
+      }
+      const response = await fetch("http://localhost:3000/api/order", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ orderId, productId }),
+      });
+      if (response.ok) {
+        const result = await response.json();
+        console.log(result.message);
+        fetchOrders(); // Refresh orders after deletion
+      } else {
+        setError("Failed to delete product");
+        console.error("Failed to delete product:", response.statusText);
+      }
+    } catch (error) {
+      setError("Error deleting product");
+      console.error("Error deleting product:", error);
+    }
+  };
 
   return (
     <div>
-      <h2>Your Orders</h2>
-      <ul>
-        {order.map((item) => (
-          <li key={item._id}>
-            <p>Product: {item.productName}</p>
-            {/* Add any other information you want to display */}
-            {/* Add a button to remove the product from the order */}
-            {/* Example: <button onClick={() => removeFromOrder(item._id)}>Remove</button> */}
-          </li>
-        ))}
-      </ul>
+      <h1>Your Orders</h1>
+      {error && <p className="error">{error}</p>}
+      {orders.map((order) => (
+        <div key={order._id}>
+          <p>Order ID: {order._id}</p>
+          {order.products.map((product) => (
+            <div key={product.productId}>
+              <p>
+                {product.productName}{" "}
+                <button
+                  onClick={() => deleteProduct(order._id, product.productId)}>
+                  Delete
+                </button>
+              </p>
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }
