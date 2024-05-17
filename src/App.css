@@ -1,0 +1,10 @@
+.app-container {
+  background-image: url('https://wallpaperaccess.com/full/624767.jpg');
+  background-position: center;
+  background-size: cover; /* Ensures the image covers the entire container */
+  min-height: 100vh; /* Ensures the container at least covers the viewport height */
+  width: 100%;
+  overflow: auto; /* Ensures content can overflow and be scrollable */
+  padding: 20px; /* Adds some padding for better content visibility */
+  box-sizing: border-box; /* Ensures padding is included in the element's total width and height */
+}

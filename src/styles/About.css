@@ -1,0 +1,27 @@
+/* About.css */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px;
+  }
+  
+  .custom-card {
+    background-color: white;
+    color: black;
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+  
+  .custom-card h1 {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .custom-card h2 {
+    margin-bottom: 10px;
+  }
+  
+  .custom-card p {
+    margin-bottom: 10px;
+  }
+  

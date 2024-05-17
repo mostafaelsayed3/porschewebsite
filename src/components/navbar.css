@@ -1,0 +1,101 @@
+/* General Navbar Styling */
+.navbar {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #1c1c1c, #343a40);
+  padding: 10px 20px;
+  border-radius: 20px; /* Rounded corners */
+  margin: 20px; /* Space around the navbar */
+  border: 2px solid orangered; /* Border to highlight the navbar */
+}
+
+/* Navbar Brand */
+.navbar-brand img {
+  height: 70px;
+  width: 50px;
+  transition: transform 0.3s;
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.1);
+}
+
+/* Navbar Links */
+.nav-link {
+  color: #fff; /* White color for contrast */
+  font-weight: 500;
+  transition: color 0.3s, border-bottom 0.3s;
+  padding: 10px 15px;
+  margin-right: 10px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+  color: #ffce00; /* Bright color on hover */
+  border-bottom: 2px solid #ffce00; /* Underline on hover */
+}
+
+/* Navbar Collapse Button */
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler-icon {
+  background-color: #fff; /* White color for contrast */
+  border-radius: 2px;
+}
+
+/* Active Link Styling */
+.nav-item .nav-link.active {
+  color: #ffce00;
+  font-weight: 700;
+  border-bottom: 2px solid #ffce00;
+}
+
+/* Adding Fancy Effects */
+.navbar:before,
+.navbar:after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  top: -5px;
+  left: -5px;
+  box-shadow: 0 0 10px rgba(255, 206, 0, 0.7);
+}
+
+.navbar:after {
+  left: auto;
+  right: -5px;
+}
+
+.container-fluid {
+  position: relative;
+}
+
+/* Small screen styles */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 5px 10px;
+    margin: 10px;
+    border-radius: 10px;
+  }
+
+  .navbar-brand img {
+    height: 50px;
+    width: 35px;
+  }
+
+  .nav-link {
+    padding: 5px 10px;
+    margin-right: 5px;
+    font-size: 14px;
+  }
+
+  .navbar-toggler-icon {
+    color: yellow;
+    width: 25px;
+    height: 25px;
+  }
+}
