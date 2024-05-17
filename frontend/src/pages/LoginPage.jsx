@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useHistory } from "react-router-dom";
+import Cookies from "js-cookie";
 
 function LoginPage() {
   const [email, setEmail] = useState("");
@@ -7,35 +8,35 @@ function LoginPage() {
   const [error, setError] = useState("");
   const history = useHistory();
 
-  const fetchLogin = async () => {
+  const handleLogin = async () => {
     try {
       const response = await fetch("http://localhost:3000/api/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
         },
         body: JSON.stringify({ email, password }),
       });
 
+      const data = await response.json();
       if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message);
+        throw new Error(data.msg || "Failed to log in");
       }
 
-      const data = await response.json();
-      localStorage.setItem("user-info", JSON.stringify(data));
-      history.push("/about");
+      // Save the token in cookies
+      Cookies.set("token", data.token, { expires: 1 }); // expires in 1 day
+      localStorage.setItem("isAdmin", data.isAdmin);
+
+      history.push("/home");
     } catch (error) {
       console.error("Login error:", error);
       setError(error.message || "Failed to log in. Please try again later.");
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    // Call the fetchLogin function when the form is submitted
-    await fetchLogin();
+    handleLogin();
   };
 
   const handleRegClick = () => {
@@ -44,7 +45,6 @@ function LoginPage() {
 
   return (
     <div>
-      {/* Display error message if there is an error */}
       {error && (
         <div className="alert alert-danger" role="alert">
           {error}
@@ -65,7 +65,7 @@ function LoginPage() {
                     <input
                       type="text"
                       className="form-control"
-                      id="exampleInputUsername"
+                      id="exampleInputEmail"
                       placeholder="Email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
