@@ -18,6 +18,7 @@ function App() {
           <Navbar />
 
           <Route path="/home" component={Home} />
+
           <Route path="/register" component={RegisterPage} />
           <Route path="/contact" component={Contact} />
           <Route path="/products" component={ProductBrowser} />

@@ -164,7 +164,7 @@ function ProductControl() {
   };
 
   return (
-    <div className="container">
+    <div className="container-pc">
       <h1>Product Control</h1>
       <div className="container-card">
         <label htmlFor="id">ID:</label>

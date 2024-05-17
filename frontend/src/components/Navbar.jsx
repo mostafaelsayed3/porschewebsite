@@ -4,6 +4,9 @@ import logoImage from "../assets/logo.png";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./navbar.css";
 
+// Ensure Bootstrap JavaScript is included
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+
 function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light">
@@ -39,6 +42,11 @@ function Navbar() {
               </Link>
             </li>
             <li className="nav-item">
+              <Link className="nav-link" to="/order">
+                Order
+              </Link>
+            </li>
+            <li className="nav-item">
               <Link className="nav-link" to="/control">
                 Control
               </Link>
@@ -51,7 +59,6 @@ function Navbar() {
           </ul>
         </div>
       </div>
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
     </nav>
   );
 }
