@@ -21,7 +21,10 @@ const AdminSchema= mongoose.Schema({
     address:{
         type:String,
         required:false,
-    }
+    },
+    username:{
+        type:String,
+        required:false}
 }
 ,
 { 

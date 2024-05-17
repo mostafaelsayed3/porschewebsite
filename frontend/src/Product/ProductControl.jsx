@@ -26,27 +26,27 @@ function ProductControl() {
   }, []);
 
   const createProduct = async () => {
-    if (!token) {
-      // Redirect the user to the login page if the token is missing
-      window.location.href = "/login";
-      return;
-    }
-
-    // Check if the user is an admin
-    if (!isAdmin) {
-      setErrorMessage("You are not authorized to create products.");
-      return;
-    }
-
-    const productData = {
-      name,
-      price,
-      bodytype,
-      color,
-      model,
-    };
-
     try {
+      if (!token) {
+        // Redirect the user to the login page if the token is missing
+        window.location.href = "/login";
+        return;
+      }
+
+      // Check if the user is an admin
+      if (!isAdmin) {
+        setErrorMessage("You are not authorized to create products.");
+        return;
+      }
+
+      const productData = {
+        name,
+        price,
+        bodytype,
+        color,
+        model,
+      };
+
       const response = await fetch("http://localhost:3000/api/products", {
         method: "POST",
         headers: {
@@ -71,10 +71,110 @@ function ProductControl() {
     }
   };
 
+  const updateProduct = async () => {
+    try {
+      if (!token) {
+        // Redirect the user to the login page if the token is missing
+        window.location.href = "/login";
+        return;
+      }
+
+      // Check if the user is an admin
+      if (!isAdmin) {
+        setErrorMessage("You are not authorized to update products.");
+        return;
+      }
+
+      // Validate if the ID is provided
+      if (!id) {
+        setErrorMessage("Please provide the ID of the product to update.");
+        return;
+      }
+
+      const productData = {
+        name,
+        price,
+        bodytype,
+        color,
+        model,
+      };
+
+      const response = await fetch(`http://localhost:3000/api/products/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(productData),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to update product");
+      }
+
+      const data = await response.json();
+      console.log("Product updated successfully:", data);
+      setSuccessMessage("Product updated successfully.");
+      setErrorMessage("");
+    } catch (error) {
+      console.error("Error updating product:", error);
+      setErrorMessage("Failed to update product");
+      setSuccessMessage("");
+    }
+  };
+
+  const deleteProduct = async () => {
+    try {
+      if (!token) {
+        // Redirect the user to the login page if the token is missing
+        window.location.href = "/login";
+        return;
+      }
+
+      // Check if the user is an admin
+      if (!isAdmin) {
+        setErrorMessage("You are not authorized to delete products.");
+        return;
+      }
+
+      // Validate if the ID is provided
+      if (!id) {
+        setErrorMessage("Please provide the ID of the product to delete.");
+        return;
+      }
+
+      const response = await fetch(`http://localhost:3000/api/products/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to delete product");
+      }
+
+      setSuccessMessage("Product deleted successfully.");
+      setErrorMessage("");
+    } catch (error) {
+      console.error("Error deleting product:", error);
+      setErrorMessage("Failed to delete product");
+      setSuccessMessage("");
+    }
+  };
+
   return (
     <div className="container">
       <h1>Product Control</h1>
       <div className="container-card">
+        <label htmlFor="id">ID:</label>
+        <input
+          type="text"
+          name="id"
+          placeholder="Product ID"
+          value={id}
+          onChange={(e) => setId(e.target.value)}
+        />
         <label htmlFor="name">Name:</label>
         <input
           type="text"
@@ -119,6 +219,12 @@ function ProductControl() {
       <div className="button-container">
         <button onClick={createProduct} style={{ backgroundColor: "green" }}>
           Create Product
+        </button>
+        <button onClick={updateProduct} style={{ backgroundColor: "blue" }}>
+          Update Product
+        </button>
+        <button onClick={deleteProduct} style={{ backgroundColor: "red" }}>
+          Delete Product
         </button>
       </div>
       {successMessage && (

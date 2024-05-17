@@ -1,102 +1,75 @@
 import React, { useState, useEffect } from "react";
+import { useHistory } from "react-router-dom";
 
-const fetchProducts = async () => {
+const fetchProducts = async (name = "") => {
   try {
-    const response = await fetch("http://localhost:3000/api/products");
+    const response = await fetch(
+      `http://localhost:3000/api/products?name=${name}`
+    );
     if (!response.ok) {
       throw new Error(`Network response was not ok: ${response.statusText}`);
     }
     const data = await response.json();
-    console.log("Fetched products:", data); // Debug log to check fetched data
+    console.log("Fetched products:", data);
     return data;
   } catch (error) {
     console.error("Failed to fetch products:", error);
-    throw error; // Re-throw error to handle it in the caller
+    throw error;
   }
 };
 
 function ProductBrowser() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null); // State to track errors
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const history = useHistory();
 
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const products = await fetchProducts();
+        const products = await fetchProducts(searchTerm);
         setProducts(products);
+        setLoading(false);
       } catch (error) {
-        setError(error.message); // Set error message
-      } finally {
+        setError(error.message);
         setLoading(false);
       }
     };
 
-    loadProducts();
-  }, []);
-
-  useEffect(() => {
-    console.log("Products state updated:", products); // Debug log to check products state
-  }, [products]);
-
-  const addToCart = async (productId) => {
-    try {
-      const response = await fetch("http://localhost:3000/api/order", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ productId }),
-      });
-      if (!response.ok) {
-        throw new Error(
-          `Failed to add product to cart: ${response.statusText}`
-        );
-      }
-      console.log("Product added to cart successfully");
-      // You can handle success (e.g., show a success message)
-    } catch (error) {
-      console.error("Error adding product to cart:", error);
-      // Handle error (e.g., show an error message)
+    if (searchTerm.trim() !== "") {
+      loadProducts();
+    } else {
+      setProducts([]);
+      setLoading(false);
     }
+  }, [searchTerm]);
+
+  const handleSearch = () => {
+    setLoading(true);
+    // Call loadProducts in useEffect
   };
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
-
-  if (error) {
-    return <p>Error: {error}</p>; // Display error message
-  }
+  const handleOrderClick = () => {
+    history.push("/order");
+  };
 
   return (
     <div>
+      <h1>Product Search</h1>
+      <input
+        type="text"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        placeholder="Enter product name"
+      />
+      <button onClick={handleSearch}>Search</button>
+      <button onClick={handleOrderClick}>Go to Order Page</button>
+      {loading && <p>Loading...</p>}
+      {error && <p>Error: {error}</p>}
       <ul>
         {products.map((product) => (
-          <li key={product._id}>
-            {" "}
-            {/* Adjusted to use _id if MongoDB is used */}
-            <p>
-              <strong>Name:</strong> {product.name}
-            </p>
-            <p>
-              <strong>Body Type:</strong> {product.bodytype}
-            </p>
-            <p>
-              <strong>Color:</strong> {product.color}
-            </p>
-            {product.model && (
-              <p>
-                <strong>Model:</strong> {product.model}
-              </p>
-            )}
-            {product.price != null && (
-              <p>
-                <strong>Price:</strong> ${product.price}
-              </p>
-            )}
-            <button onClick={() => addToCart(product._id)}>Add to Cart</button>
-          </li>
+          <li key={product.id}>{product.name}</li>
         ))}
       </ul>
     </div>

@@ -6,6 +6,10 @@ const CustomerSchema=mongoose.Schema({
         required:true
 
     },
+    username:{
+        type:String,
+        required:false
+    },
     
     name:{
         type:String,

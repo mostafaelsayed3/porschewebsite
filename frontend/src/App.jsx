@@ -9,7 +9,7 @@ import Contact from "./pages/Contact";
 import ProductControl from "./Product/ProductControl";
 import ProductBrowser from "./Product/ProductBrowser";
 import Login from "./pages/LoginPage";
-
+import OrderPage from "./Product/OrderPage";
 function App() {
   return (
     <>
@@ -22,7 +22,7 @@ function App() {
           <Route path="/contact" component={Contact} />
           <Route path="/products" component={ProductBrowser} />
           <Route path="/control" component={ProductControl} />
-
+          <Route path="/order" component={OrderPage} />
           <Route path="/login" component={Login} />
         </div>
       </Router>
