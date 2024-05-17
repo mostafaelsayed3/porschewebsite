@@ -1,22 +1,60 @@
-.container-card{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin: 0 auto;
+.container {
+    margin: 50px auto;
     padding: 20px;
-    align-items: center;
-    padding: 15%;
-    border-color: #9c7e31;
-    border-width: 10px;
-
-}
-.container{
+    max-width: 600px;
+    background-color: black; /* Changed background color to black */
+    border-radius: 8px;
+    text-align: center;
+    color: white; /* Changed text color to white for better contrast */
+  }
+  
+  .container h1 {
+    margin-bottom: 20px;
+  }
+  
+  .container-card {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin: 0 auto;
-    max-width: 2000px;
-    padding: 30px;
-    align-items: center;
-    padding: 0%;
-}
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .container-card label {
+    font-weight: bold;
+  }
+  
+  .container-card input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #333; /* Changed input field background color to dark gray */
+    color: white; /* Changed input field text color to white */
+  }
+  
+  .button-container {
+    margin-top: 20px;
+  }
+  
+  .button-container button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .button-container button:hover {
+    opacity: 0.8;
+  }
+  
+  .button-container button:nth-child(1) {
+    background-color: #2ecc71;
+  }
+  
+  .button-container button:nth-child(2) {
+    background-color: #e74c3c;
+  }
+  
+  .button-container button:nth-child(3) {
+    background-color: #f1c40f;
+  }
+  
