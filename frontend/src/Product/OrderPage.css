@@ -1,0 +1,61 @@
+/* OrderPage.css */
+
+.order-page {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .order-page h1 {
+    color: #333;
+    margin-bottom: 20px;
+  }
+  
+  .error {
+    color: #d9534f;
+    margin-bottom: 20px;
+  }
+  
+  .order-card {
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  
+  .product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+  }
+  
+  .product:first-child {
+    border-top: none;
+  }
+  
+  .product-details {
+    flex-grow: 1;
+  }
+  
+  .product-name {
+    font-weight: bold;
+  }
+  
+  .product-quantity,
+  .product-price {
+    margin-left: 15px;
+  }
+  
+  .order button {
+    padding: 5px 10px;
+    color: white;
+    background-color: #d9534f;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .order button:hover {
+    background-color: #c9302c;
+  }
+  
