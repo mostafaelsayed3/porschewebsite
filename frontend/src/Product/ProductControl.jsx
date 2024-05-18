@@ -11,6 +11,7 @@ function ProductControl() {
   const [bodytype, setBodytype] = useState("");
   const [color, setColor] = useState("");
   const [model, setModel] = useState("");
+  const [image, setImage] = useState("");
 
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -45,6 +46,7 @@ function ProductControl() {
         bodytype,
         color,
         model,
+        image,
       };
 
       const response = await fetch("http://localhost:3000/api/products", {
@@ -70,7 +72,6 @@ function ProductControl() {
       setSuccessMessage("");
     }
   };
-
   const updateProduct = async () => {
     try {
       if (!token) {
@@ -91,13 +92,14 @@ function ProductControl() {
         return;
       }
 
-      const productData = {
-        name,
-        price,
-        bodytype,
-        color,
-        model,
-      };
+      // Construct the product data object with only provided fields
+      const productData = {};
+      if (name) productData.name = name;
+      if (price) productData.price = price;
+      if (bodytype) productData.bodytype = bodytype;
+      if (color) productData.color = color;
+      if (model) productData.model = model;
+      if (image) productData.image = image;
 
       const response = await fetch(`http://localhost:3000/api/products/${id}`, {
         method: "PUT",
@@ -215,7 +217,17 @@ function ProductControl() {
           value={model}
           onChange={(e) => setModel(e.target.value)}
         />
+        <label htmlFor="image">Image URL:</label>
+        <input
+          style={{ background: "white", color: "black" }}
+          type="text"
+          name="image"
+          placeholder="Product Image URL"
+          value={image}
+          onChange={(e) => setImage(e.target.value)}
+        />
       </div>
+
       <div className="button-container">
         <button onClick={createProduct} style={{ backgroundColor: "green" }}>
           Create Product

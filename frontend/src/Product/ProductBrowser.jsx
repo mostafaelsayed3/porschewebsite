@@ -3,7 +3,6 @@ import { useHistory } from "react-router-dom";
 import "./ProductBrowser.css";
 import Cookies from "js-cookie";
 
-// Function to fetch products from the API
 const fetchProducts = async (name = "") => {
   try {
     const response = await fetch(
@@ -33,19 +32,16 @@ function ProductBrowser() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [productName, setProductName] = useState("");
   const [productId, setProductId] = useState("");
-  const [errorMessage, setErrorMessage] = useState(""); // Define setErrorMessage here
+  const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    // Retrieve token from cookies
     const tokenFromCookie = Cookies.get("token");
     setToken(tokenFromCookie);
 
-    // Retrieve isAdmin flag from localStorage
     const isAdminFlag = localStorage.getItem("isAdmin");
     setIsAdmin(isAdminFlag === "true");
   }, []);
 
-  // Load all products when the component mounts
   useEffect(() => {
     const loadAllProducts = async () => {
       try {
@@ -62,7 +58,6 @@ function ProductBrowser() {
     loadAllProducts();
   }, []);
 
-  // Function to handle search for products
   const handleSearch = async () => {
     try {
       setLoading(true);
@@ -75,23 +70,20 @@ function ProductBrowser() {
     }
   };
 
-  // Function to handle form submission for making an order
   const handleSubmit = (event) => {
     event.preventDefault();
     handleOrderClick(productId, productName);
   };
-  // Function to handle when "Order" button is clicked
+
   const handleOrderClick = async (productId, productName) => {
     try {
       if (!token) {
         throw new Error("no token found");
       }
-      // Check if the user is an admin
       if (isAdmin) {
         throw new Error("You are not authorized to create orders.");
       }
 
-      // Send a POST request to the API to create an order
       const orderResponse = await fetch("http://localhost:3000/api/order", {
         method: "POST",
         headers: {
@@ -104,59 +96,18 @@ function ProductBrowser() {
         throw new Error(`Failed to place order: ${orderResponse.statusText}`);
       }
       console.log("Order placed successfully");
-      // Redirect to the order page after placing the order
       history.push("/order");
     } catch (error) {
       console.error("Failed to place order:", error.message);
-      // Set error message if user is not authorized to make orders
       setErrorMessage(error.message);
     }
   };
 
   return (
-    <div>
-      <h1>Search for a Product</h1>
-      <div className="search-bar">
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Enter product name"
-        />
-        <button onClick={handleSearch}>Search</button>
-      </div>
-      <button onClick={() => history.push("/order")}>Go to Order Page</button>
-      {loading && <p>Loading...</p>}
-      {error && <p>Error: {error}</p>}
-      <div className="product-list">
-        {products.map((product) => (
-          <div
-            key={product.id}
-            className="product-card"
-            style={{ width: "400px" }}>
-            <div className="card">
-              <div className="card-body">
-                <h5 className="card-title">{product.name}</h5>
-                <p className="card-text">
-                  <strong>Body Type:</strong> {product.bodytype}
-                </p>
-                <p className="card-text">
-                  <strong>Color:</strong> {product.color}
-                </p>
-                <p className="card-text">
-                  <strong>Model:</strong> {product.model}
-                </p>
-                <p className="card-text">
-                  <strong>Price:</strong> ${product.price}
-                </p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="product-browser">
       <div>
-        <h2>Make an Order</h2>
-        <form onSubmit={handleSubmit}>
+        <h1 style={{ color: "white" }}>Make an Order</h1>
+        <form onSubmit={handleSubmit} className="order-form">
           <label>
             Product ID:
             <input
@@ -179,9 +130,63 @@ function ProductBrowser() {
           <br />
           <button type="submit">Order</button>
         </form>
+        <h2 style={{ color: "white" }}>Search for a Product</h2>
+        <div className="search-bar">
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Enter product name"
+          />
+          <button onClick={handleSearch}>Search</button>
+        </div>
       </div>
-      {/* Display error message if setErrorMessage is set */}
-      {errorMessage && <p>Error: {errorMessage}</p>}
+
+      {loading && <p>Loading...</p>}
+      {error && <p>Error: {error}</p>}
+      <div className="product-list">
+        {products.map((product) => (
+          <div key={product.id} className="product-card">
+            <div className="img-card">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="product-image"
+              />
+              <div className="overlay">
+                <div
+                  className="card-body"
+                  style={{
+                    background: "black",
+                    boxSizing: "100%",
+                    color: "white",
+                  }}>
+                  <h5 className="card-title" style={{ color: "darkred" }}>
+                    {product.name}
+                  </h5>
+                  <p className="card-text">
+                    <strong>Body Type:</strong> {product.bodytype}
+                  </p>
+                  <p className="card-text">
+                    <strong>Color:</strong> {product.color}
+                  </p>
+                  <p className="card-text">
+                    <strong>Model:</strong> {product.model}
+                  </p>
+                  <p className="card-text">
+                    <strong>Price:</strong> ${product.price}
+                  </p>
+                  <p className="card-text">
+                    <strong>Product ID:</strong> {product._id}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {errorMessage && <p className="error-message">Error: {errorMessage}</p>}
     </div>
   );
 }

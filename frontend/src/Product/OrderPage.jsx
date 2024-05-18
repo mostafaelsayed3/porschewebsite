@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from "react";
-import Cookies from "js-cookie"; // Importing js-cookie for consistent usage
+import Cookies from "js-cookie";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./OrderPage.css";
 
 function OrderPage() {
   const [orders, setOrders] = useState([]);
-  const [error, setError] = useState(null); // State to handle errors
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetchOrders();
@@ -11,7 +13,7 @@ function OrderPage() {
 
   const fetchOrders = async () => {
     try {
-      const token = Cookies.get("token"); // Using Cookies to get the token
+      const token = Cookies.get("token");
       if (!token) {
         setError("No authorization token found");
         return;
@@ -38,7 +40,7 @@ function OrderPage() {
 
   const deleteProduct = async (orderId, productId) => {
     try {
-      const token = Cookies.get("token"); // Using Cookies to get the token
+      const token = Cookies.get("token");
       if (!token) {
         setError("No authorization token found");
         return;
@@ -54,7 +56,7 @@ function OrderPage() {
       if (response.ok) {
         const result = await response.json();
         console.log(result.message);
-        fetchOrders(); // Refresh orders after deletion
+        fetchOrders();
       } else {
         setError("Failed to delete product");
         console.error("Failed to delete product:", response.statusText);
@@ -66,25 +68,40 @@ function OrderPage() {
   };
 
   return (
-    <div>
-      <h1>Your Orders</h1>
+    <div className="order-page">
+      <h1 style={{ color: "white" }}>Your Orders</h1>
       {error && <p className="error">{error}</p>}
-      {orders.map((order) => (
-        <div key={order._id}>
-          <p>Order ID: {order._id}</p>
-          {order.products.map((product) => (
-            <div key={product.productId}>
-              <p>
-                {product.productName}{" "}
-                <button
-                  onClick={() => deleteProduct(order._id, product.productId)}>
-                  Delete
-                </button>
-              </p>
+      <div className="container">
+        <div className="row">
+          {orders.map((order) => (
+            <div key={order._id} className="col-md-4">
+              <div className="card order-card">
+                <div className="card-body">
+                  <h5 className="card-title">Order ID: {order._id}</h5>
+                  {order.products.map((product) => (
+                    <div key={product.productId} className="product">
+                      <div className="product-details">
+                        <p className="product-id">
+                          Product ID: {product.productId}
+                        </p>
+                        Car name
+                        <p className="product-name">{product.productName}</p>
+                      </div>
+                      <button
+                        className="btn btn-danger"
+                        onClick={() =>
+                          deleteProduct(order._id, product.productId)
+                        }>
+                        Cancel Order
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
-      ))}
+      </div>
     </div>
   );
 }

@@ -25,6 +25,10 @@ const ProductSchema = mongoose.Schema({
         type: Number,
         required: false
     },
+    image:{
+        type:String,
+        required:false
+    },
    
 }
 
