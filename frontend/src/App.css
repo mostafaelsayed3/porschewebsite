@@ -1,5 +1,5 @@
 .app-container {
-  background-image: url('C:\Users\User\Desktop\Software-project\Software-8\frontend\src\assets\wallpaperflare.com_wallpaper.jpg');
+  background-image: url('C:\Users\User\Desktop\Software-project\Software-9\frontend\src\assets\wallpaper5.jpg');
   background-position: center;
   background-size: cover; /* Ensures the image covers the entire container */
   min-height: 100vh; /* Ensures the container at least covers the viewport height */
@@ -7,15 +7,14 @@
   overflow: auto; /* Ensures content can overflow and be scrollable */
   padding: 20px; /* Adds some padding for better content visibility */
   box-sizing: border-box; /* Ensures padding is included in the element's total width and height */
-  animation: changeBackground 50s infinite; /* Animation for changing background every 10 seconds */
+  animation: changeBackground 40s infinite; /* Animation for changing background every 10 seconds */
 }
 
 @keyframes changeBackground {
-  0% { background-image: url('C:\Users\User\Desktop\Software-project\Software-8\frontend\src\assets\wallpaperflare.com_wallpaper.jpg'); }
-  25% { background-image: url('C:\Users\User\Desktop\Software-project\Software-8\frontend\src\assets\wallpaperflare.com_wallpaper (1).jpg'); } /* Change 'path_to_second_image.jpg' to the path of your second image */
-  50% { background-image: url('C:\Users\User\Desktop\Software-project\Software-8\frontend\src\assets\wallpaperflare.com_wallpaper (2).jpg'); } /* Change 'path_to_third_image.jpg' to the path of your third image */
-  75% { background-image: url('C:\Users\User\Desktop\Software-project\Software-8\frontend\src\assets\wallpaperflare.com_wallpaper (3).jpg'); } 
-  100% { background-image: url('C:\Users\User\Desktop\Software-project\Software-8\frontend\src\assets\wallpaperflare.com_wallpaper.jpg'); }
+  0% { background-image: url('C:\Users\User\Desktop\Software-project\Software-9\frontend\src\assets\wallpaper5.jpg'); }
+  30% { background-image: url('C:\Users\User\Desktop\Software-project\Software-9\frontend\src\assets\wallpaper3.jpg'); } /* Change 'path_to_third_image.jpg' to the path of your third image */
+  70% { background-image: url('C:\Users\User\Desktop\Software-project\Software-9\frontend\src\assets\wallpaper4.jpg'); } 
+  100% { background-image: url('C:\Users\User\Desktop\Software-project\Software-9\frontend\src\assets\wallpaper5.jpg'); }
 }.welcome-card {
   border: none;
   border-radius: 20px;
