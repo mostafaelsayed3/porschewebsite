@@ -33,10 +33,13 @@ function Navbar() {
     // For demonstration purposes, let's assume the user is an admin
     setIsAdmin(true); // Set isAdmin to true
   };
-
-  const handleLogout = () => {
+const handleLogout = () => {
     // Clear token from localStorage and update state
-    localStorage.removeItem("authToken");
+    Cookies.remove("token");
+
+    // Remove the isAdmin from localStorage
+    localStorage.removeItem("isAdmin");
+
     setIsLoggedIn(false);
     setIsAdmin(false); // Set isAdmin to false
     setShowLogoutModal(false); // Close the modal
